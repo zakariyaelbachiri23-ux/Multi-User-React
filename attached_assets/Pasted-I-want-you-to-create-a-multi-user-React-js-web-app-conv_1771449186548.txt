@@ -1,0 +1,51 @@
+I want you to create a **multi-user React.js web app** (convertible later to React Native for iOS and Android) called **Fleet & Car Tracker**. The app should support **English, Arabic, German, and French** and allow **both clients and the company owner/manager** to use it.
+
+**Features Required:**
+
+1. **Client Interface (for drivers/employees):**
+   - Login with unique username or email (no need for full auth, localStorage is fine for prototype).
+   - Daily Trip Logging:
+     - Input distance traveled (km).
+     - Input fuel consumption (liters/gallons).
+     - Fuel type dropdown (Petrol, Diesel, Electric).
+   - Maintenance Logging:
+     - Types: Oil Change, Tires, Brakes, Part Replacement, Cleaning, Regular Checkup.
+     - Notes and date for each maintenance.
+   - View personal statistics (charts for fuel consumption, trips, etc.).
+   - Support multiple cars per client.
+
+2. **Manager/Owner Interface:**
+   - Login as Manager/Owner.
+   - Dashboard displaying all clients and their vehicles.
+   - View trip logs and maintenance records for each client/car.
+   - Summary charts for:
+     - Fuel consumption per client or per car.
+     - Total distance driven per month.
+     - Upcoming maintenance reminders.
+   - Ability to filter by client, car, or date.
+
+3. **Data Storage:**
+   - Use **localStorage** for demo/prototype.
+   - Structure data so the manager can access all clients' data.
+   - Prepare the code so it can be upgraded later to a backend with databases (Firebase, MongoDB, etc.).
+
+4. **User Interface:**
+   - Two separate dashboards: one for clients, one for manager.
+   - Clear navigation and buttons for adding trips/maintenance.
+   - Responsive design for mobile and desktop.
+   - Simple colors and intuitive layout.
+
+5. **Localization (i18n):**
+   - Use `react-i18next` or similar for translations.
+   - Support English, Arabic, German, French.
+   - All labels, buttons, messages, and dates should adapt to selected language.
+   - Language switcher available for all users.
+
+6. **Deliverables:**
+   - Full React.js project ready to run on Replit.
+   - Organized `components` folder: `ClientDashboard`, `ManagerDashboard`, `TripForm`, `MaintenanceForm`, `Statistics`, `LanguageSwitcher`.
+   - CSS (`styles.css`) for responsive, clean UI.
+   - Dummy data to populate charts and tables for demo purposes.
+   - Easy-to-expand structure to later support backend database and authentication.
+
+Make the app **fast, intuitive, and easy to use**, so employees can quickly log trips and maintenance, and the manager can efficiently monitor all cars and clients.
