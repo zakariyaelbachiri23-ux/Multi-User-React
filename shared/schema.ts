@@ -24,6 +24,7 @@ export const vehicles = pgTable("vehicles", {
   year: integer("year").notNull(),
   plateNumber: text("plate_number").notNull(),
   fuelType: text("fuel_type", { enum: ["petrol", "diesel", "electric"] }).notNull(),
+  carType: text("car_type").notNull().default("Sedan"), // Added car type (SUV, Truck, etc.)
   createdAt: timestamp("created_at").defaultNow(),
 });
 

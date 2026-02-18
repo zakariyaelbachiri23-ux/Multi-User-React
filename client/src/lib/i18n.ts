@@ -45,7 +45,14 @@ const resources = {
         "cleaning": "Cleaning",
         "checkup": "Checkup",
         "other": "Other"
-      }
+      },
+      "user_guide": "User Guide",
+      "manager_guide": "Manager Guide",
+      "car_type": "Car Type",
+      "sedan": "Sedan",
+      "suv": "SUV",
+      "truck": "Truck",
+      "van": "Van"
     }
   },
   de: {
