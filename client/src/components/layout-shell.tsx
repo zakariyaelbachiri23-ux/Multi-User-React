@@ -72,15 +72,13 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
           isRTL ? "right-0 border-l border-r-0" : "left-0"
         )}
       >
-        <div className="h-16 flex items-center px-6 border-b border-slate-100 dark:border-slate-700">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold">
-              F
-            </div>
-            <span className="font-display font-bold text-xl text-slate-900 dark:text-white">
-              FleetTrack
-            </span>
+        <div className="h-16 flex items-center px-6 border-b border-slate-100 dark:border-slate-700 gap-3">
+          <div className="w-8 h-8">
+            <img src="/logo.png" alt="logo" className="w-full h-full object-contain" />
           </div>
+          <span className="font-display font-bold text-lg text-slate-900 dark:text-white truncate">
+            taxibensiamar
+          </span>
           <button 
             onClick={() => setIsSidebarOpen(false)}
             className="ml-auto lg:hidden text-slate-500"
@@ -158,14 +156,17 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <header className="h-16 lg:hidden flex items-center px-4 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+        <header className="h-16 lg:hidden flex items-center px-4 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 gap-3">
           <button 
             onClick={() => setIsSidebarOpen(true)}
             className="p-2 -ml-2 text-slate-600 hover:bg-slate-100 rounded-md"
           >
             <Menu size={24} />
           </button>
-          <span className="ml-4 font-display font-bold text-lg">FleetTrack</span>
+          <div className="w-8 h-8">
+            <img src="/logo.png" alt="logo" className="w-full h-full object-contain" />
+          </div>
+          <span className="font-display font-bold text-lg truncate">taxibensiamar</span>
         </header>
 
         <div className="flex-1 overflow-auto p-4 md:p-8">

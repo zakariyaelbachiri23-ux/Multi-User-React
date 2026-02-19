@@ -25,6 +25,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Loader2, Truck } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const formSchema = z.object({
   username: z.string().min(1, "Username is required"),
@@ -53,13 +54,20 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-slate-50 dark:bg-slate-900 p-4">
-      {/* Background Decorative Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-blue-500/10 to-transparent" />
-        <div className="absolute -top-20 -right-20 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-      </div>
+    <div className="min-h-screen w-full flex items-center justify-center relative p-4 overflow-hidden">
+      {/* Background Video */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover z-0"
+      >
+        <source src="/taxi-bg.mp4" type="video/mp4" />
+      </video>
+      
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-[2px] z-1" />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -68,30 +76,36 @@ export default function Login() {
         className="w-full max-w-md relative z-10"
       >
         <div className="mb-8 text-center flex flex-col items-center">
-          <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mb-4 shadow-xl shadow-blue-500/20">
-            <Truck className="text-white w-8 h-8" />
+          <div className="w-20 h-20 mb-4 relative z-10">
+            <img src="/logo.png" alt="taxibensiamar" className="w-full h-full object-contain drop-shadow-lg" />
           </div>
-          <h1 className="text-3xl font-display font-bold text-slate-900 dark:text-white">FleetTrack</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-2">Enterprise Fleet Management</p>
+          <h1 className="text-4xl font-display font-bold text-white drop-shadow-md">taxibensiamar</h1>
+          <p className="text-white/80 mt-2 font-medium drop-shadow-sm">Premium Taxi & Fleet Management</p>
         </div>
 
-        <Card className="border-slate-200 dark:border-slate-800 shadow-xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm">
+        <Card className="border-white/20 shadow-2xl bg-white/10 dark:bg-slate-900/40 backdrop-blur-md">
           <CardHeader>
-            <CardTitle>{t("welcome")}</CardTitle>
-            <CardDescription>{t("login_subtitle")}</CardDescription>
+            <CardTitle className="text-white">{t("welcome")}</CardTitle>
+            <CardDescription className="text-white/70">{t("login_subtitle")}</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="flex gap-2 mb-6 p-1 bg-slate-100 dark:bg-slate-900 rounded-lg">
+            <div className="flex gap-2 mb-6 p-1 bg-white/10 rounded-lg backdrop-blur-sm">
               <Button
                 variant={loginRole === "driver" ? "default" : "ghost"}
-                className="flex-1"
+                className={cn(
+                  "flex-1 transition-all",
+                  loginRole === "driver" ? "bg-white text-slate-900 hover:bg-white/90" : "text-white hover:bg-white/10"
+                )}
                 onClick={() => setLoginRole("driver")}
               >
                 {t("client_login")}
               </Button>
               <Button
                 variant={loginRole === "manager" ? "default" : "ghost"}
-                className="flex-1"
+                className={cn(
+                  "flex-1 transition-all",
+                  loginRole === "manager" ? "bg-white text-slate-900 hover:bg-white/90" : "text-white hover:bg-white/10"
+                )}
                 onClick={() => setLoginRole("manager")}
               >
                 {t("manager_login")}
@@ -105,22 +119,22 @@ export default function Login() {
                   name="username"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t("username")}</FormLabel>
+                      <FormLabel className="text-white">{t("username")}</FormLabel>
                       <FormControl>
                         <Input 
                           placeholder={loginRole === "driver" ? "e.g. driver" : "e.g. manager"} 
                           {...field} 
-                          className="h-12 bg-white dark:bg-slate-900"
+                          className="h-12 bg-white/20 border-white/30 text-white placeholder:text-white/50 focus:bg-white/30 transition-all"
                         />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage className="text-red-300" />
                     </FormItem>
                   )}
                 />
 
                 <Button 
                   type="submit" 
-                  className="w-full h-12 text-base font-semibold shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all" 
+                  className="w-full h-12 text-base font-bold bg-yellow-400 text-slate-900 hover:bg-yellow-300 shadow-xl transition-all" 
                   disabled={loginMutation.isPending}
                 >
                   {loginMutation.isPending ? (
@@ -133,7 +147,7 @@ export default function Login() {
                   )}
                 </Button>
                 
-                <div className="text-center text-xs text-muted-foreground mt-4 space-y-1">
+                <div className="text-center text-xs text-white/60 mt-4 space-y-1">
                   <p>Demo Accounts:</p>
                   {loginRole === "driver" ? (
                     <p>Drivers: <strong>driver</strong>, <strong>alice</strong></p>
