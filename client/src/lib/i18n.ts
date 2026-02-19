@@ -107,6 +107,8 @@ const resources = {
       "username": "اسم المستخدم",
       "login_action": "تسجيل الدخول",
       "logging_in": "جاري تسجيل الدخول...",
+      "client_login": "تسجيل دخول العميل",
+      "manager_login": "تسجيل دخول المدير",
       "dashboard": "لوحة التحكم",
       "vehicles": "المركبات",
       "trips": "الرحلات",

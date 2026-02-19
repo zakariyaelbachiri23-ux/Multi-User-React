@@ -160,7 +160,7 @@ export default function Dashboard() {
                       {format(new Date(trip.date), 'MMM dd, yyyy')}
                     </td>
                     <td className="px-6 py-4">
-                      {trip.vehicle ? `${trip.vehicle.make} ${trip.vehicle.model}` : `ID: ${trip.vehicleId}`}
+                      {`ID: ${trip.vehicleId}`}
                     </td>
                     <td className="px-6 py-4 text-right">
                       {trip.distance} {t("km")}

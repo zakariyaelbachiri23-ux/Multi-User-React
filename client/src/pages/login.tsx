@@ -34,6 +34,7 @@ export default function Login() {
   const { t } = useTranslation();
   const [, setLocation] = useLocation();
   const loginMutation = useLoginUser();
+  const [loginRole, setLoginRole] = useState<"driver" | "manager">("driver");
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -80,6 +81,23 @@ export default function Login() {
             <CardDescription>{t("login_subtitle")}</CardDescription>
           </CardHeader>
           <CardContent>
+            <div className="flex gap-2 mb-6 p-1 bg-slate-100 dark:bg-slate-900 rounded-lg">
+              <Button
+                variant={loginRole === "driver" ? "default" : "ghost"}
+                className="flex-1"
+                onClick={() => setLoginRole("driver")}
+              >
+                {t("client_login")}
+              </Button>
+              <Button
+                variant={loginRole === "manager" ? "default" : "ghost"}
+                className="flex-1"
+                onClick={() => setLoginRole("manager")}
+              >
+                {t("manager_login")}
+              </Button>
+            </div>
+
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
@@ -90,7 +108,7 @@ export default function Login() {
                       <FormLabel>{t("username")}</FormLabel>
                       <FormControl>
                         <Input 
-                          placeholder="e.g. johndoe" 
+                          placeholder={loginRole === "driver" ? "e.g. driver" : "e.g. manager"} 
                           {...field} 
                           className="h-12 bg-white dark:bg-slate-900"
                         />
@@ -117,8 +135,11 @@ export default function Login() {
                 
                 <div className="text-center text-xs text-muted-foreground mt-4 space-y-1">
                   <p>Demo Accounts:</p>
-                  <p>Drivers: <strong>driver</strong>, <strong>alice</strong></p>
-                  <p>Manager: <strong>manager</strong></p>
+                  {loginRole === "driver" ? (
+                    <p>Drivers: <strong>driver</strong>, <strong>alice</strong></p>
+                  ) : (
+                    <p>Manager: <strong>manager</strong></p>
+                  )}
                 </div>
               </form>
             </Form>
