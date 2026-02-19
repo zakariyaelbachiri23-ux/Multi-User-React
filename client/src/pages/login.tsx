@@ -115,10 +115,10 @@ export default function Login() {
                   )}
                 </Button>
                 
-                <div className="text-center text-xs text-muted-foreground mt-4">
+                <div className="text-center text-xs text-muted-foreground mt-4 space-y-1">
                   <p>Demo Accounts:</p>
-                  <p>Drivers: <strong>johndoe</strong>, <strong>alice</strong></p>
-                  <p>Manager: <strong>admin</strong></p>
+                  <p>Drivers: <strong>driver</strong>, <strong>alice</strong></p>
+                  <p>Manager: <strong>manager</strong></p>
                 </div>
               </form>
             </Form>

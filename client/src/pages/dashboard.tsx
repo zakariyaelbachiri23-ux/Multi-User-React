@@ -76,6 +76,24 @@ export default function Dashboard() {
         tripCount={trips?.length || 0}
       />
 
+      {/* Role-specific Guide */}
+      <Card className="bg-blue-50 dark:bg-blue-900/20 border-blue-100 dark:border-blue-800">
+        <CardHeader>
+          <CardTitle className="text-blue-900 dark:text-blue-100 text-lg flex items-center gap-2">
+            <Loader2 className="h-5 w-5 animate-spin text-blue-500" />
+            {isDriver ? t("user_guide") : t("manager_guide")}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-blue-800 dark:text-blue-200 text-sm leading-relaxed">
+            {isDriver 
+              ? "Welcome Driver! Use the buttons above to log your daily trips and any maintenance work done on your assigned vehicles. Your stats will update automatically below."
+              : "Welcome Manager! You are viewing fleet-wide analytics. Use the dashboard to monitor total fuel costs, maintenance history, and upcoming checkups for all drivers."
+            }
+          </p>
+        </CardContent>
+      </Card>
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Distance Chart */}
         <Card className="shadow-md border-none">

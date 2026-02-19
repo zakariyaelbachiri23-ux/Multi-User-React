@@ -56,6 +56,7 @@ export default function Vehicles() {
       userId: user?.id,
       year: new Date().getFullYear(),
       fuelType: "petrol",
+      carType: "sedan",
       make: "",
       model: "",
       plateNumber: "",
@@ -135,6 +136,32 @@ export default function Vehicles() {
                   />
                   <FormField
                     control={form.control}
+                    name="carType"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t("car_type")}</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Select car type" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="sedan">{t("sedan")}</SelectItem>
+                            <SelectItem value="suv">{t("suv")}</SelectItem>
+                            <SelectItem value="truck">{t("truck")}</SelectItem>
+                            <SelectItem value="van">{t("van")}</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
                     name="fuelType"
                     render={({ field }) => (
                       <FormItem>
@@ -155,19 +182,18 @@ export default function Vehicles() {
                       </FormItem>
                     )}
                   />
+                  <FormField
+                    control={form.control}
+                    name="plateNumber"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Plate Number</FormLabel>
+                        <FormControl><Input placeholder="ABC-1234" {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 </div>
-
-                <FormField
-                  control={form.control}
-                  name="plateNumber"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Plate Number</FormLabel>
-                      <FormControl><Input placeholder="ABC-1234" {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
 
                 <Button type="submit" className="w-full" disabled={createVehicle.isPending}>
                   {createVehicle.isPending ? "Creating..." : "Create Vehicle"}
@@ -189,6 +215,11 @@ export default function Vehicles() {
                 <p className="text-sm text-slate-500 font-mono mt-1">
                   {vehicle.plateNumber}
                 </p>
+                <div className="mt-2">
+                  <span className="inline-flex items-center rounded-full bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10">
+                    {t(vehicle.carType || "sedan")}
+                  </span>
+                </div>
               </div>
               <div className="h-10 w-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 group-hover:bg-primary/10 group-hover:text-primary transition-colors">
                 <Car size={20} />
