@@ -142,7 +142,14 @@ const resources = {
         "cleaning": "تنظيف",
         "checkup": "فحص",
         "other": "أخرى"
-      }
+      },
+      "user_guide": "دليل المستخدم",
+      "manager_guide": "دليل المدير",
+      "car_type": "نوع السيارة",
+      "sedan": "سيدان",
+      "suv": "دفع رباعي",
+      "truck": "شاحنة",
+      "van": "فان"
     }
   }
 };
